@@ -1,0 +1,623 @@
+CLAIMSHIELD  – SOFTWARE REQUIREMENTS SPECIFICATION (SRS)
+
+AI-Based Fake Insurance Claim Detection Using Image Verification
+
+MIT ACADEMY OF ENGINEERING
+DEPARTMENT OF COMPUTER ENGINEERING
+SOFTWARE ENGINEERING HACKATHON
+Academic Year: 2025 – 2026
+
+Team Members :- 
+Sujal Meshram                                                                          :-  202301040075
+Preeti Koli                                                                                    :-   202301040213
+Bhagyashree Deshmukh                                                     :-  202301040214
+Harshal Chincholkar                                                            :-   202301040164
+Jai Sangle                                                                                  :-    202301040174 
+Jagdeep Singh                                                                        :-    202301040291
+
+
+
+
+
+
+Contents
+Introduction
+1.1 Purpose
+1.2 Document Conventions
+1.3 Intended Audience
+1.4 Product Scope
+1.5 References
+Overall Description
+2.1 Product Perspective
+2.2 Product Functions
+2.3 User Classes
+2.4 Operating Environment
+2.5 Design Constraints
+2.6 User Documentation
+2.7 Assumptions
+External Interface Requirements
+3.1 User Interfaces
+3.2 Hardware Interfaces
+3.3 Software Interfaces
+3.4 Communication Interfaces
+System Features
+4.1 Claim Upload Management
+4.2 AI Image Authenticity Detection
+4.3 Metadata Validation
+4.4 Damage Verification Engine
+4.5 Fraud Risk Scoring Engine
+4.6 Claim Analytics Dashboard
+4.7 Report Generation
+Non Functional Requirements
+5.1 Performance
+5.2 Safety
+5.3 Security
+5.4 Quality Attributes
+5.5 Business Rules
+Other Requirements
+
+1 Introduction
+1.1 Purpose
+The purpose of this document is to describe the software requirements for ClaimShield  an AI-Based Fake Insurance Claim Detection System developed for intelligent insurance claim verification and fraud prevention.
+Insurance companies today face increasing fraud cases where users upload:
+AI-generated vehicle damage images,
+manipulated accident photos,
+edited claim evidence,
+reused images from previous claims,
+and tampered metadata.
+Traditional manual verification methods are:
+time-consuming,
+expensive,
+inconsistent,
+and difficult to scale.
+ClaimShield provides a centralized AI-powered platform that uses:
+Artificial Intelligence,
+Deep Learning,
+Computer Vision,
+OpenCV-based forensic analysis,
+metadata validation,
+and fraud risk scoring
+to automatically verify claim image authenticity.
+The system improves:
+fraud detection efficiency,
+claim verification speed,
+insurance workflow automation,
+and decision-making accuracy.
+The primary objective of the system is to help insurance companies identify suspicious insurance claims in real time while reducing financial fraud and operational workload
+1.2 Document Conventions
+The following conventions are used throughout this document:
+Term
+Meaning
+AI
+Artificial Intelligence
+CV
+Computer Vision
+CNN
+Convolutional Neural Network
+EXIF
+Exchangeable Image File Metadata
+JWT
+JSON Web Token
+REQ
+Functional Requirement
+NFR
+Non-Functional Requirement
+
+Priority Levels:
+Priority
+Description
+High
+Mandatory feature that must be implemented
+Medium
+Important feature that should be implemented
+Low
+Optional feature implemented if time permits
+
+
+
+
+
+
+
+
+
+
+
+
+
+1.3 Intended Audience
+This document is intended for the following audiences:
+1. Developers
+Responsible for implementing:
+frontend,
+backend,
+AI modules,
+database,
+and API integrations.
+2. Testers
+Responsible for:
+creating test cases,
+validating fraud detection,
+testing APIs,
+testing dashboards,
+and verifying all REQ and NFR requirements.
+3. Project Guide / Evaluators
+Responsible for reviewing:
+project scope,
+architecture,
+technical feasibility,
+software engineering practices,
+and implementation strategy.
+4. Team Members
+Acts as the central reference document for development activities and module integration.
+Recommended Reading Order: 1. Introduction 2. Overall Description 3. System Features 4. Non Functional Requirements
+
+1.4 Product Scope
+ClaimShield AI is a web-based intelligent fraud detection platform designed specifically for insurance claim verification.
+The platform analyses uploaded vehicle damage images using:
+AI image authenticity detection,
+metadata analysis,
+tampering detection,
+damage validation,
+and fraud risk scoring.
+The system provides a centralized dashboard for insurance officers to:
+review suspicious claims,
+visualize fraud analytics,
+generate verification reports,
+and make faster claim decisions.
+Objectives
+Detect AI-generated images submitted during claims.
+Detect manipulated or edited accident images.
+Analyse EXIF metadata for inconsistencies.
+Validate vehicle damage authenticity.
+Generate fraud probability scores.
+Assist insurance officers in claim verification.
+Improve insurance fraud prevention.
+Automate real-time claim verification workflows.
+Benefits
+Reduces insurance fraud.
+Saves financial losses caused by fake claims.
+Speeds up claim verification process.
+Reduces manual inspection workload.
+Improves operational efficiency.
+Improves trust and transparency in insurance systems.
+Provides scalable AI-powered verification.
+
+1.5 References
+IEEE SRS Documentation Standard
+OpenCV Documentation – https://opencv.org/
+FastAPI Documentation – https://fastapi.tiangolo.com/
+MongoDB Documentation – https://www.mongodb.com/docs/
+PyTorch Documentation – https://pytorch.org/docs/
+TensorFlow Documentation – https://www.tensorflow.org/
+JWT RFC 7519 – https://datatracker.ietf.org/doc/html/rfc7519
+React.js Documentation – https://react.dev/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+2 Overall Description
+2.1 Product Perspective
+ClaimShield AI is a standalone AI-powered insurance fraud detection platform developed to automate claim verification using image forensics and artificial intelligence.
+The system integrates:
+image upload management,
+AI authenticity detection,
+metadata extraction,
+damage verification,
+fraud risk scoring,
+and dashboard analytics
+into a centralized insurance verification workflow.
+Architecture
+Frontend:
+React.js
+Tailwind CSS
+ShadCN UI
+Backend:
+FastAPI
+Python REST APIs
+AI Layer:
+PyTorch
+OpenCV
+TensorFlow
+YOLOv8
+Database:
+PostgreSQL
+Authentication:
+JWT Authentication
+System Flow
+User → React Frontend → FastAPI Backend → AI Fraud Detection Pipeline → MongoDB Database → Dashboard Visualization
+2.2 Product Functions
+ClaimShield AI provides different functionalities for each role.
+Customer
+Upload vehicle damage claim images.
+Submit insurance claim details.
+Track claim verification status.
+View fraud verification reports.
+Insurance Officer
+Analyse uploaded claims.
+View fraud probability reports.
+Review metadata analysis.
+Access dashboard analytics.
+Verify suspicious claims.
+Download claim verification reports.
+
+2.3 User Classes
+User Role
+Description
+Access Level
+Customer
+Upload insurance claims
+Basic Access
+Insurance Officer
+Verify and analyse claims
+Advanced Access
+
+
+
+
+
+
+
+
+2.4 Operating Environment
+Hardware
+The system supports:
+Desktop computers
+Laptops
+A stable internet connection is required.
+Technologies
+Frontend:
+React.js
+Tailwind CSS
+Backend:
+FastAPI
+Python
+Database:
+PostgreSQL
+AI Libraries:
+OpenCV
+PyTorch
+TensorFlow
+Scikit-learn
+Authentication:
+JWT Authentication
+Browser Support:
+Google Chrome
+Microsoft Edge
+Mozilla Firefox
+
+2.5 Design Constraints
+Backend must support AI model integration.
+JWT authentication is mandatory.
+Cloud deployment support required.
+Real-time fraud analysis required.
+Frontend must be responsive.
+AI response time should remain below 5 seconds.
+Only image formats (.jpg/.jpeg/.png) shall be supported.
+Fraud scoring must be explainable.
+
+2.6 User Documentation
+The system provides the following documentation:
+User Manual
+Claim Upload Guide
+Fraud Report Interpretation Guide
+Insurance Officer to verify and analyse claims
+
+2.7 Assumptions
+Users have internet connectivity.
+Insurance officers have valid login credentials.
+Uploaded images are clear and valid.
+AI models are pre-trained before deployment.
+Supported image formats are used.
+
+
+
+
+3 External Interface Requirements
+3.1 User Interfaces
+ClaimShield AI provides a web-based responsive user interface accessible from modern browsers.
+The system interface is role-aware and each user sees modules based on permissions.
+Login Page
+Email input field.
+Password field.
+Show/hide password toggle.
+JWT-based authentication.
+Forgot password option.
+Claim Upload Page
+Drag-and-drop image upload.
+Multi-image upload support.
+Vehicle information form.
+Live image preview.
+Claim submission button.
+Fraud Analysis Dashboard
+Fraud score meter.
+Metadata analysis panel.
+AI explanation section.
+Damage verification visualization.
+Heatmap visualization.
+Risk classification cards.
+Claim History Page
+Previous claim records.
+Fraud status tracking.
+Claim verification status.
+Report download options.
+Insurance Officer Dashboard
+Fraud trend analytics.
+Claim statistics.
+User management.
+Risk distribution graphs.
+System activity monitoring.
+
+3.2 Hardware Interfaces
+ClaimShield does not directly interact with specialized hardware devices.
+Supported Devices:
+ 1. Desktop systems 
+2. Laptops 
+3. Smartphones 
+No external sensors or dedicated hardware components are required.
+
+3.3 Software Interfaces
+FastAPI REST APIs – Handles backend services.
+PostgreSQL– Stores claims and fraud reports.
+OpenCV AI Engine – Performs forensic image analysis.
+JWT Authentication Service – Handles authentication.
+Cloud Deployment APIs – Used for hosting services.
+3.4 Communication Interfaces
+Protocols Used:
+HTTP
+HTTPS
+Data Format:
+JSON
+Authentication:
+JWT Bearer Tokens
+Communication Features:
+ 1. Real-time API communication. 
+2. Dashboard alerts. 
+3. Claim verification notifications.
+ 4. Report download support.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+4 System Features
+4.1 Claim Upload Management
+Description
+The Claim Upload Management module allows users to upload insurance claim images and associated claim details for fraud analysis.
+Priority: High
+Functional Requirements
+REQ-1: Customer shall be able to upload multiple vehicle damage images.
+REQ-2: System shall validate uploaded image format and size.
+REQ-3: System shall securely store uploaded claim images.
+REQ-4: System shall associate uploaded images with claim details.
+REQ-5: System shall reject unsupported file formats.
+
+4.2 AI Image Authenticity Detection
+Description
+This module detects AI-generated, manipulated, or edited images using deep learning and computer vision techniques.
+Priority: High
+Functional Requirements
+REQ-6: System shall analyse uploaded images using deep learning models.
+REQ-7: System shall detect AI-generated image patterns.
+REQ-8: System shall identify image tampering/manipulation.
+REQ-9: System shall perform Error Level Analysis (ELA).
+REQ-10: System shall detect suspicious compression artifacts.
+REQ-11: System shall generate authenticity confidence scores.
+4.3 Metadata Validation
+Description
+This module extracts and validates metadata information from uploaded images.
+Priority: High
+Functional Requirements
+REQ-12: System shall extract EXIF metadata.
+REQ-13: System shall detect metadata tampering.
+REQ-14: System shall validate timestamps.
+REQ-15: System shall analyse GPS information if available.
+REQ-16: System shall identify suspicious metadata inconsistencies.
+4.4 Damage Verification Engine
+Description
+The Damage Verification Engine validates whether uploaded images contain realistic vehicle damage.
+Priority: High
+Functional Requirements
+REQ-17: System shall detect visible vehicle damage.
+REQ-18: System shall classify damage severity.
+REQ-19: System shall identify unrealistic damage patterns.
+REQ-20: System shall generate damage verification results.
+REQ-21: System shall highlight suspicious image regions.
+4.5 Fraud Risk Scoring Engine
+Description
+This module generates fraud probability scores using outputs from AI analysis, metadata validation, and damage verification.
+Priority: High
+Functional Requirements
+REQ-22: System shall generate fraud risk scores.
+REQ-23: System shall classify claims into:
+Low Risk
+Medium Risk
+High Risk
+REQ-24: System shall generate fraud explanations.
+REQ-25: System shall display confidence percentages.
+REQ-26: System shall provide claim verification recommendations.
+4.6 Claim Analytics Dashboard
+Description
+The dashboard module provides visualization and analytics tools for insurance officers.
+Priority: Medium
+Functional Requirements
+REQ-27: Insurance officers shall access fraud analysis dashboards.
+REQ-28: Dashboard shall display fraud statistics.
+REQ-29: Dashboard shall display claim trends.
+REQ-30: Dashboard shall display metadata reports.
+REQ-31: Dashboard shall display fraud heatmaps.
+REQ-32: Dashboard shall support filtering and searching.
+4.7 Report Generation
+Description
+The Report Generation module creates downloadable fraud verification reports.
+Priority: Medium
+Functional Requirements
+REQ-33: System shall generate PDF verification reports.
+REQ-34: Reports shall include:
+fraud score,
+metadata results,
+AI analysis,
+damage verification,
+and recommendations.
+REQ-35: Insurance officers shall download reports.
+REQ-36: System shall maintain report history.
+
+
+
+
+
+
+
+
+5 Non Functional Requirements
+5.1 Performance
+NFR-1: System response time shall remain below 5 seconds for fraud analysis under normal load.
+NFR-2: Dashboard pages shall load within 3 seconds.
+NFR-3: System shall support multiple simultaneous claim requests.
+NFR-4: Report generation shall complete within 10 seconds.
+
+5.2 Safety
+Uploaded images shall be validated before processing.
+Daily database backups shall be maintained.
+Invalid files shall be rejected.
+Server-side validation shall prevent corrupted data.
+User-friendly error handling shall be implemented.
+
+5.3 Security
+JWT Authentication mandatory.
+Password hashing using bcrypt.
+HTTPS communication required.
+Role-Based Access Control (RBAC).
+Secure image upload validation.
+Input sanitization to prevent attacks.
+Restricted access to fraud reports.
+
+5.4 Quality Attributes
+The system must be:
+Reliable – System uptime above 99%.
+Secure – Sensitive data protected.
+Scalable – Supports increasing claim volume.
+Maintainable – Modular architecture.
+User Friendly – Simple and intuitive UI.
+Responsive – Supports desktop and mobile devices.
+
+5.5 Business Rules
+Only authenticated users may upload claims.
+Insurance officers can view fraud reports.
+Admin has complete system control.
+Unsupported image formats shall be rejected.
+Fraud scores shall be generated automatically.
+Claim reports shall remain immutable after generation.
+Dashboard access shall require authorization.
+
+
+
+
+
+
+
+
+
+
+
+
+
+6 Other Requirements
+Database Collections
+Users
+Stores all system users.
+Fields:
+user_id
+name
+email
+password_hash
+role
+created_at
+Claims
+Stores uploaded insurance claims.
+Fields:
+claim_id
+user_id
+uploaded_images
+claim_description
+timestamp
+status
+MetadataReports
+Stores metadata analysis results.
+Fields:
+metadata_id
+claim_id
+exif_data
+anomaly_score
+timestamp
+FraudReports
+Stores fraud analysis reports.
+Fields:
+report_id
+claim_id
+ai_result
+metadata_result
+damage_result
+fraud_score
+risk_level
+AuditLogs
+Stores system activity logs.
+Fields:
+log_id
+action
+performed_by
+timestamp
+
+7 Future Scope
+Video-based insurance verification.
+Blockchain-based claim validation.
+Mobile application support.
+Real-time CCTV verification.
+Multi-modal fraud detection.
+Integration with insurance ERP systems.
+AI chatbot assistant.
+Cloud-scale enterprise deployment.
+
+Conclusion
+ClaimShield AI provides a scalable, secure, and intelligent platform for detecting fraudulent insurance claims using AI-powered image verification.
+The system combines:
+Artificial Intelligence,
+Computer Vision,
+Metadata Analysis,
+and Fraud Risk Scoring
+to automate insurance claim verification and improve fraud prevention efficiency.
+The platform is designed to be:
+industry-oriented,
+scalable,
+explainable,
+and suitable for real-world insurance workflows.
